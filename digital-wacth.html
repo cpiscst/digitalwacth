@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wacth</title>
+    <style>
+        body{
+           display: flex;
+    justify-content: center;  
+    align-items: center;      
+    height: 100vh;            
+    background: #000;
+    color: lawngreen;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        #clock{
+            border-radius: 12px;
+            font-size: 60px;
+            border: 2px solid white;
+            box-shadow:  0px 0px  20px lime;
+            padding: 20px 40px;
+        }
+    </style>
+</head>
+<body>
+    <div id="clock"></div>
+
+    <script>
+            function updateClock(){
+      const now = new Date();
+      let hours = now.getHours();
+      let minutes = now.getMinutes();
+      let seconds = now.getSeconds();
+      let ampm = hours >= 12 ? "PM" : "AM";
+
+      // 12-hour format
+      hours = hours % 12;
+      hours = hours ? hours : 12; 
+
+     
+      hours = hours < 10 ? "0" + hours : hours;
+      minutes = minutes < 10 ? "0" + minutes : minutes;
+      seconds = seconds < 10 ? "0" + seconds : seconds;
+
+      const timeString = `${hours}:${minutes}:${seconds} ${ampm}`;
+      document.getElementById("clock").innerText = timeString;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock(); 
+    </script>
+</body>
+</html>
